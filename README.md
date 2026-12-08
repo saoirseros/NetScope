@@ -136,6 +136,33 @@ NetScope/
 └── .gitignore
 ```
 
+## Getting Started
+
+The first development milestone is a small local FastAPI service. Its health
+endpoint confirms that the backend is running; it does not scan or contact any
+other machines.
+
+### Windows PowerShell
+
+From the project root, create and activate a Python virtual environment, then
+install the backend dependencies:
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r backend\requirements.txt
+```
+
+Start the local development server:
+
+```powershell
+python -m uvicorn app.main:app --reload --app-dir backend
+```
+
+While the server is running, open `http://127.0.0.1:8000/health` in a browser
+or check the automatically generated API documentation at
+`http://127.0.0.1:8000/docs`. Stop the server with `Ctrl+C`.
+
 ## Development Roadmap
 
 - [ ] Establish project architecture and development environment.

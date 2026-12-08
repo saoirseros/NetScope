@@ -163,6 +163,17 @@ While the server is running, open `http://127.0.0.1:8000/health` in a browser
 or check the automatically generated API documentation at
 `http://127.0.0.1:8000/docs`. Stop the server with `Ctrl+C`.
 
+The first diagnostic resolves a single DNS hostname. For a local-only example,
+open `http://127.0.0.1:8000/diagnostics/dns?hostname=localhost`. The response
+contains the hostname and the IP addresses returned by your computer's DNS
+resolver. This endpoint does not scan ports or contact the resolved addresses.
+
+Run the backend unit tests from the project root with:
+
+```powershell
+python -m unittest discover -s backend\tests -t backend
+```
+
 ## Development Roadmap
 
 - [ ] Establish project architecture and development environment.

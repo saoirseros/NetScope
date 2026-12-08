@@ -174,6 +174,34 @@ Run the backend unit tests from the project root with:
 python -m unittest discover -s backend\tests -t backend
 ```
 
+### Ubuntu on WSL
+
+From Ubuntu, change to the project root before running these commands. On a
+fresh Ubuntu installation, the virtual-environment support package may need to
+be installed once:
+
+```bash
+sudo apt update
+sudo apt install python3.12-venv
+```
+
+Create a Linux-only environment in your Ubuntu home directory and install the
+backend dependencies:
+
+```bash
+python3 -m venv ~/.venvs/netscope
+~/.venvs/netscope/bin/python -m pip install -r backend/requirements.txt
+```
+
+Run the Bash test script from the project root:
+
+```bash
+bash scripts/test_backend.sh
+```
+
+The script uses the Linux virtual environment and works even when launched
+from a different current directory.
+
 ## Development Roadmap
 
 - [ ] Establish project architecture and development environment.

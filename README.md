@@ -168,6 +168,13 @@ open `http://127.0.0.1:8000/diagnostics/dns?hostname=localhost`. The response
 contains the hostname and the IP addresses returned by your computer's DNS
 resolver. This endpoint does not scan ports or contact the resolved addresses.
 
+The TCP diagnostic makes one connection attempt to one specified port. With
+the development server running, try
+`http://127.0.0.1:8000/diagnostics/tcp?hostname=localhost&port=8000`. It reports
+whether the connection succeeded and the elapsed time for DNS resolution and
+the connection attempt; it does not measure throughput. Only use this
+diagnostic on systems and networks you own or are authorized to test.
+
 Run the backend unit tests from the project root with:
 
 ```powershell

@@ -175,6 +175,12 @@ whether the connection succeeded and the elapsed time for DNS resolution and
 the connection attempt; it does not measure throughput. Only use this
 diagnostic on systems and networks you own or are authorized to test.
 
+The combined report returns DNS results and the TCP check together. For a
+local example, open
+`http://127.0.0.1:8000/diagnostics/report?hostname=localhost&port=8000`. If the
+hostname cannot be resolved, the report returns an error instead of a partial
+result.
+
 Run the backend unit tests from the project root with:
 
 ```powershell

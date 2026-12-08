@@ -215,6 +215,21 @@ bash scripts/test_backend.sh
 The script uses the Linux virtual environment and works even when launched
 from a different current directory.
 
+### React dashboard
+
+Start the backend using the Windows or Ubuntu instructions above. In a separate
+terminal, from the project root, start the frontend:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local address printed by Vite, usually `http://localhost:5173`. During
+development, Vite forwards the frontend's `/api` requests to the local FastAPI
+server at `http://127.0.0.1:8000`.
+
 ## Development Roadmap
 
 - [ ] Establish project architecture and development environment.
